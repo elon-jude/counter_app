@@ -10,30 +10,35 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'First App',
       debugShowCheckedModeBanner: false,
+      title: 'First Counter App',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
-        useMaterial3: true,
+        primarySwatch: Colors.green,
       ),
-      home: const HomeScreen(),
+      home: const HomePage(),
     );
   }
 }
 
-class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+class HomePage extends StatefulWidget {
+  const HomePage({super.key});
 
   @override
-  State<HomeScreen> createState() => _HomeScreenState();
+  State<HomePage> createState() => _HomePageState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
-  int _tapCount = 0;
+class _HomePageState extends State<HomePage> {
+  int counter = 0;
 
-  void _incrementCounter() {
+  void incrementCounter() {
     setState(() {
-      _tapCount++;
+      counter++;
+    });
+  }
+
+  void decrementCounter() {
+    setState(() {
+      counter--;
     });
   }
 
@@ -41,7 +46,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Damn, my first app'),
+        title: const Text(' My First Flutter App'),
         backgroundColor: Colors.indigo,
         foregroundColor: Colors.white,
       ),
@@ -50,7 +55,7 @@ class _HomeScreenState extends State<HomeScreen> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
             const Text(
-              'Hello, world!',
+              'Hello, user!',
               style: TextStyle(
                 fontSize: 32,
                 fontWeight: FontWeight.bold,
@@ -61,26 +66,40 @@ class _HomeScreenState extends State<HomeScreen> {
             const Text(
               'You have tapped the button this many times:',
               style: TextStyle(fontSize: 20),
-              textAlign: TextAlign.center,
             ),
+            const SizedBox(height: 10),
             Text(
-              '$_tapCount',
+              '$counter',
               style: const TextStyle(
                 fontSize: 40,
                 fontWeight: FontWeight.bold,
+                color: Colors.indigo,
               ),
             ),
-            const SizedBox(height: 20),
-            ElevatedButton(
-              onPressed: _incrementCounter,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.indigo,
-                foregroundColor: Colors.white,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                textStyle: const TextStyle(fontSize: 16),
-              ),
-              child: const Text('Tap me!'),
+            const SizedBox(height: 30),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                ElevatedButton(
+                  onPressed: decrementCounter,
+                  child: const Text('-'),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.red,
+                    foregroundColor: Colors.white,
+                    minimumSize: const Size(60, 50),
+                  ),
+                ),
+                const SizedBox(width: 20),
+                ElevatedButton(
+                  onPressed: incrementCounter,
+                  child: const Text('+'),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.indigo,
+                    foregroundColor: Colors.white,
+                    minimumSize: const Size(60, 50),
+                  ),
+                ),
+              ],
             ),
           ],
         ),
